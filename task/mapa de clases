@@ -1,0 +1,226 @@
+using System;
+using System.Collections.Generic;
+
+namespace EducationalCommunity
+{
+    // Base class
+    class CommunityMember
+    {
+        public string RegistrationId { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string Email { get; set; }
+        public string PhoneNumber { get; set; }
+
+        public CommunityMember(string registrationId, string firstName, string lastName, string email, string phoneNumber)
+        {
+            RegistrationId = registrationId;
+            FirstName = firstName;
+            LastName = lastName;
+            Email = email;
+            PhoneNumber = phoneNumber;
+        }
+
+        public virtual void ShowInformation()
+        {
+            Console.WriteLine($"Registration ID: {RegistrationId}");
+            Console.WriteLine($"Name: {FirstName} {LastName}");
+            Console.WriteLine($"Email: {Email}");
+            Console.WriteLine($"Phone: {PhoneNumber}");
+        }
+    }
+
+    class Student : CommunityMember
+    {
+        public Student(string r, string f, string l, string e, string p)
+            : base(r, f, l, e, p) { }
+
+        public override void ShowInformation()
+        {
+            Console.WriteLine("\n--- Student ---");
+            base.ShowInformation();
+        }
+    }
+
+    class FormerStudent : CommunityMember
+    {
+        public FormerStudent(string r, string f, string l, string e, string p)
+            : base(r, f, l, e, p) { }
+
+        public override void ShowInformation()
+        {
+            Console.WriteLine("\n--- Former Student ---");
+            base.ShowInformation();
+        }
+    }
+
+    class Employee : CommunityMember
+    {
+        public Employee(string r, string f, string l, string e, string p)
+            : base(r, f, l, e, p) { }
+    }
+
+    class Teacher : Employee
+    {
+        public Teacher(string r, string f, string l, string e, string p)
+            : base(r, f, l, e, p) { }
+    }
+
+    class Professor : Teacher
+    {
+        public Professor(string r, string f, string l, string e, string p)
+            : base(r, f, l, e, p) { }
+
+        public override void ShowInformation()
+        {
+            Console.WriteLine("\n--- Professor ---");
+            base.ShowInformation();
+        }
+    }
+
+    class AcademicAdministrator : Teacher
+    {
+        public AcademicAdministrator(string r, string f, string l, string e, string p)
+            : base(r, f, l, e, p) { }
+
+        public override void ShowInformation()
+        {
+            Console.WriteLine("\n--- Academic Administrator ---");
+            base.ShowInformation();
+        }
+    }
+
+    class AdministrativeStaff : Employee
+    {
+        public AdministrativeStaff(string r, string f, string l, string e, string p)
+            : base(r, f, l, e, p) { }
+
+        public override void ShowInformation()
+        {
+            Console.WriteLine("\n--- Administrative Staff ---");
+            base.ShowInformation();
+        }
+    }
+
+    class Program
+    {
+        static List<CommunityMember> community = new List<CommunityMember>();
+
+        static void Main(string[] args)
+        {
+            int option;
+
+            do
+            {
+                Console.Clear();
+                Console.WriteLine("=== EDUCATIONAL COMMUNITY MENU ===");
+                Console.WriteLine("1. Add person");
+                Console.WriteLine("2. Remove person");
+                Console.WriteLine("3. Show all people");
+                Console.WriteLine("4. Exit");
+                Console.Write("Option: ");
+                option = int.Parse(Console.ReadLine());
+
+                switch (option)
+                {
+                    case 1:
+                        AddPerson();
+                        break;
+                    case 2:
+                        RemovePerson();
+                        break;
+                    case 3:
+                        ShowPeople();
+                        break;
+                }
+
+                Console.WriteLine("\nPress any key to continue...");
+                Console.ReadKey();
+
+            } while (option != 4);
+        }
+
+        static void AddPerson()
+        {
+            Console.WriteLine("\nSelect person type:");
+            Console.WriteLine("1. Student");
+            Console.WriteLine("2. Former Student");
+            Console.WriteLine("3. Professor");
+            Console.WriteLine("4. Academic Administrator");
+            Console.WriteLine("5. Administrative Staff");
+            Console.Write("Option: ");
+            int type = int.Parse(Console.ReadLine());
+
+            Console.Write("Registration ID: ");
+            string registrationId = Console.ReadLine();
+
+            Console.Write("First Name: ");
+            string firstName = Console.ReadLine();
+
+            Console.Write("Last Name: ");
+            string lastName = Console.ReadLine();
+
+            Console.Write("Email: ");
+            string email = Console.ReadLine();
+
+            Console.Write("Phone Number: ");
+            string phoneNumber = Console.ReadLine();
+
+            switch (type)
+            {
+                case 1:
+                    community.Add(new Student(registrationId, firstName, lastName, email, phoneNumber));
+                    break;
+                case 2:
+                    community.Add(new FormerStudent(registrationId, firstName, lastName, email, phoneNumber));
+                    break;
+                case 3:
+                    community.Add(new Professor(registrationId, firstName, lastName, email, phoneNumber));
+                    break;
+                case 4:
+                    community.Add(new AcademicAdministrator(registrationId, firstName, lastName, email, phoneNumber));
+                    break;
+                case 5:
+                    community.Add(new AdministrativeStaff(registrationId, firstName, lastName, email, phoneNumber));
+                    break;
+                default:
+                    Console.WriteLine("Invalid option.");
+                    return;
+            }
+
+            Console.WriteLine("Person added successfully.");
+        }
+
+        static void RemovePerson()
+        {
+            Console.Write("Enter Registration ID to remove: ");
+            string registrationId = Console.ReadLine();
+
+            var person = community.Find(p => p.RegistrationId == registrationId);
+
+            if (person != null)
+            {
+                community.Remove(person);
+                Console.WriteLine("Person removed successfully.");
+            }
+            else
+            {
+                Console.WriteLine("Registration ID not found.");
+            }
+        }
+
+        static void ShowPeople()
+        {
+            if (community.Count == 0)
+            {
+                Console.WriteLine("\nNo people registered.");
+                return;
+            }
+
+            foreach (var person in community)
+            {
+                person.ShowInformation();
+            }
+        }
+    }
+}
